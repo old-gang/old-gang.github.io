@@ -30,6 +30,7 @@ const backendSidebarItems = [
   { text: "MySQL", link: "/java/MySQL" },
   { text: "MyBatis", link: "/java/MyBatis" },
   { text: "Spring", link: "/java/Spring" },
+  { text: "SpringMVC", link: "/java/SpringMVC" },
 ];
 
 const toolboxSidebarItems = [

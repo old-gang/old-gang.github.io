@@ -1,0 +1,2 @@
+{"file": ".trellis/tasks/12-11-cleanup-default-font-styles/prd.md", "reason": "需求与验收标准：删除4类默认色font标签对，保留强调色"}
+{"file": ".trellis/spec/frontend/vitepress-content-guidelines.md", "reason": "VitePress内容规范：font标签处理约定与构建校验"}

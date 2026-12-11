@@ -1,0 +1,2 @@
+{"file": ".trellis/tasks/12-11-cleanup-default-font-styles/prd.md", "reason": "验收标准：标签计数、强调色不变、diff范围、构建通过"}
+{"file": ".trellis/spec/frontend/vitepress-content-guidelines.md", "reason": "内容规范：font标签处理的质量检查口径"}

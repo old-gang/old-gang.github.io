@@ -44,6 +44,15 @@ text.replace(/(<font style="color:rgb\(15, 17, 21\);">)  \n(<\/font>)/g, '$1<br/
 
 Narrow the pattern to the exact tag style actually present; do not blanket-rewrite every `<font>` in the document.
 
+### Verify bulk `<font>` removal (default-color cleanup)
+
+When deleting default-color `<font>` wrappers in bulk (Yuque leftovers), prove that **only the tags** were removed — task `12-11-cleanup-default-font-styles` deleted 366 pairs and hit two false alarms that these checks prevent:
+
+1. **Paired removal, not cross-line**: `re.sub(re.escape(open_tag) + r'(.*?)</font>', r'\1', text)` — `.` must NOT match newline so cross-line tags are never silently swallowed. First assert every target open tag has exactly one `</font>` ahead with no nested `<font>` in between.
+2. **Gold test — strip then compare**: remove ALL font opens (`<font style="[^"]*">`) **and closers** from both before/after; the strings must be byte-identical. Gotcha: `</font>` has no `style` attribute — a strip regex covering only styled opens reports a false failure. Use `<font style="[^"]*">|</font>`.
+3. **Byte-exact scope proof**: do NOT zip `git diff` `-`/`+` lines — Git realigns multi-line changes so rows stop corresponding 1:1 and you get phantom mismatches. Instead `git show HEAD:<file>`, re-apply the identical transform, and assert equality with the working file.
+4. **Invariants to assert**: closing-tag count drops by N, emphasis-color open counts unchanged, fenced blocks byte-identical, line count unchanged, `<br/>` count unchanged (preserves earlier cross-line fixes).
+
 ---
 
 ## Localizing remote images

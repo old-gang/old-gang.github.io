@@ -23,12 +23,12 @@ MVC架构模式的描述：前端浏览器发送请求给web服务器，web服�
 
 **面试题：什么是三层模型，并说一说MVC架构模式与三层模型的区别？**
 
-- <font style="color:rgb(15, 17, 21);">三层架构是系统整体的纵向分层，解决的是表现、业务、数据访问之间的职责分离；</font>
-- <font style="color:rgb(15, 17, 21);">而MVC是表现层内部的横向解耦，解决的是用户交互中数据、视图、控制逻辑的关系。</font>
-- <font style="color:rgb(15, 17, 21);">它们不是二选一，通常会在项目中协同工作——在三层架构的‘表现层’里使用MVC模式。</font>
-- <font style="color:rgb(15, 17, 21);">比如Spring MVC项目，就是用MVC模式实现了三层架构里的表现层。</font>
+- 三层架构是系统整体的纵向分层，解决的是表现、业务、数据访问之间的职责分离；
+- 而MVC是表现层内部的横向解耦，解决的是用户交互中数据、视图、控制逻辑的关系。
+- 它们不是二选一，通常会在项目中协同工作——在三层架构的‘表现层’里使用MVC模式。
+- 比如Spring MVC项目，就是用MVC模式实现了三层架构里的表现层。
 
-<font style="color:rgb(15, 17, 21);"></font>
+
 
 <img src="/images/springmvc/1764331586696-acdd037f-01b1-45ab-a711-15115ed4f728.png" width="220" height="572" title="" crop="0,0,1,1" id="ueb153103" class="ne-image" style="font-size: 16px">
 
@@ -320,14 +320,14 @@ public class FirstController {
 
 1. 浏览器发送请求：http://localhost:8080/springmvc/haha
 2. SpringMVC的前端控制器DispatcherServlet接收到请求
-3. DispatcherServlet根据请求路径 `/haha` 映射到 `**FirstController#****<font style="color:#000000;background-color:#ffffff;">名字随意()</font>**`<font style="color:#000000;background-color:#ffffff;">，调用该方法</font>
-4. <font style="color:#000000;background-color:#ffffff;">FirstController#名字随意() 处理请求</font>
-5. <font style="color:#000000;background-color:#ffffff;">FirstController#名字随意() 返回逻辑视图名称 first 给视图解析器</font>
-6. <font style="color:#000000;background-color:#ffffff;">视图解析器将逻辑视图名 </font>`<font style="color:#000000;background-color:#ffffff;">first</font>`<font style="color:#000000;background-color:#ffffff;">转换为视图对象 </font>`<font style="color:#000000;background-color:#ffffff;">View</font>`
-7. <font style="color:#000000;background-color:#ffffff;">视图解析器将生成的视图对象 View 交给 </font>`<font style="color:#000000;background-color:#ffffff;">DispatcherServlet</font>`
-8. `<font style="color:#000000;background-color:#ffffff;">DispatcherServlet</font>`<font style="color:#000000;background-color:#ffffff;">调用 View 对象的 </font>`<font style="color:#000000;background-color:#ffffff;">render()</font>`<font style="color:#000000;background-color:#ffffff;">方法进行渲染（拼接 HTML）【渲染的前提是先找到文件：底层会通过模板解析器找到物理路径：</font>`<font style="color:#000000;background-color:#ffffff;">/WEB-INF/templates/first.html</font>`<font style="color:#000000;background-color:#ffffff;">】</font>
+3. DispatcherServlet根据请求路径 `/haha` 映射到 `**FirstController#****名字随意()**`，调用该方法
+4. FirstController#名字随意() 处理请求
+5. FirstController#名字随意() 返回逻辑视图名称 first 给视图解析器
+6. 视图解析器将逻辑视图名 `first`转换为视图对象 `View`
+7. 视图解析器将生成的视图对象 View 交给 `DispatcherServlet`
+8. `DispatcherServlet`调用 View 对象的 `render()`方法进行渲染（拼接 HTML）【渲染的前提是先找到文件：底层会通过模板解析器找到物理路径：`/WEB-INF/templates/first.html`】
 
-### <font style="color:#000000;background-color:#ffffff;">一个Controller可以编写多个方法</font>
+### 一个Controller可以编写多个方法
 
 
 一个Controller可以提供多个方法，每个方法通常是处理对应的请求，例如：
@@ -665,10 +665,10 @@ public class ProductController {
 
 **<font style="color:#DF2A3F;">对于路径组合来说，以下写法都行：</font>**
 
-- <font style="color:rgb(15, 17, 21);">如果</font>**<font style="color:rgb(15, 17, 21);">两个路径都有</font>\*\***<font style="color:rgb(15, 17, 21);"> </font>**`**<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">/</font>\*\*`<font style="color:rgb(15, 17, 21);">：</font>`<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">/user</font>`<font style="color:rgb(15, 17, 21);"> </font><font style="color:rgb(15, 17, 21);">+</font><font style="color:rgb(15, 17, 21);"> </font>`<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">/detail</font>`<font style="color:rgb(15, 17, 21);"> </font><font style="color:rgb(15, 17, 21);">=</font><font style="color:rgb(15, 17, 21);"> </font>`<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">/user/detail</font>`
-- <font style="color:rgb(15, 17, 21);">如果</font>**<font style="color:rgb(15, 17, 21);">方法路径没有</font>\*\***<font style="color:rgb(15, 17, 21);"> </font>**`**<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">/</font>\*\*`<font style="color:rgb(15, 17, 21);">：</font>`<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">/user</font>`<font style="color:rgb(15, 17, 21);"> </font><font style="color:rgb(15, 17, 21);">+</font><font style="color:rgb(15, 17, 21);"> </font>`<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">detail</font>`<font style="color:rgb(15, 17, 21);"> </font><font style="color:rgb(15, 17, 21);">=</font><font style="color:rgb(15, 17, 21);"> </font>`<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">/user/detail</font>`
-- <font style="color:rgb(15, 17, 21);">如果</font>**<font style="color:rgb(15, 17, 21);">类路径没有</font>\*\***<font style="color:rgb(15, 17, 21);"> </font>**`**<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">/</font>\*\*`<font style="color:rgb(15, 17, 21);">：</font>`<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">user</font>`<font style="color:rgb(15, 17, 21);"> </font><font style="color:rgb(15, 17, 21);">+</font><font style="color:rgb(15, 17, 21);"> </font>`<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">/detail</font>`<font style="color:rgb(15, 17, 21);"> </font><font style="color:rgb(15, 17, 21);">=</font><font style="color:rgb(15, 17, 21);"> </font>`<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">/user/detail</font>`
-- <font style="color:rgb(15, 17, 21);">如果</font>**<font style="color:rgb(15, 17, 21);">两个都没有 </font>**`**<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">/</font>**`<font style="color:rgb(15, 17, 21);">：</font>`<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">user</font>`<font style="color:rgb(15, 17, 21);"> + </font>`<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">detail</font>`<font style="color:rgb(15, 17, 21);"> = </font>`<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">/user/detail</font>`<font style="color:rgb(15, 17, 21);"></font>
+- 如果**两个路径都有\*\*** **`**/\*\*`：`/user` + `/detail` = `/user/detail`
+- 如果**方法路径没有\*\*** **`**/\*\*`：`/user` + `detail` = `/user/detail`
+- 如果**类路径没有\*\*** **`**/\*\*`：`user` + `/detail` = `/user/detail`
+- 如果**两个都没有 **`**/**`：`user` + `detail` = `/user/detail`
 
 ## RequestMapping注解的value属性
 
@@ -753,7 +753,7 @@ public class RequestMappingTestController {
   - **如果这样写：**`**/user/x**y/detail**`**，虽然表面上看用了 **`******`**，但实质上还是用了一个 **`*****`**。因为这种方式不支持 **`**/**`**。**
   - **这样编写是正确的：**`**/user/detail/****`
 
-测试一下这些通配符，在 <font style="color:#000000;background-color:#ffffff;">RequestMappingTestController 中添加以下方法：</font>
+测试一下这些通配符，在 RequestMappingTestController 中添加以下方法：
 
 ```java
 @RequestMapping("/x?z/testValueAnt")
@@ -877,7 +877,7 @@ RESTful风格的请求路径：http://localhost:8080/springmvc/login/admin/123/2
 
 如果使用RESTful风格的请求路径，在控制器中应该如何获取请求中的数据呢？可以在value属性中使用占位符，例如：/login/{id}/{username}/{password}
 
-在 <font style="color:#000000;background-color:#ffffff;">RequestMappingTestController 类中添加一个方法：</font>
+在 RequestMappingTestController 类中添加一个方法：
 
 ```java
 @RequestMapping(value="/testRESTful/{id}/{username}/{age}")
@@ -955,7 +955,7 @@ public String login(){
 
 接下来，我们来测试一下：
 
-在<font style="color:#000000;background-color:#ffffff;">RequestMappingTestController类中添加以下方法：</font>
+在RequestMappingTestController类中添加以下方法：
 
 ```java
 @RequestMapping(value="/login", method = RequestMethod.POST)
@@ -1017,7 +1017,7 @@ public String testMethod(){
 
 ### 衍生Mapping
 
-对于以上的程序来说，SpringMVC提供了另一个注解，使用这个注解更加的方便，它就是：PostMapping，使用该注解时，不需要指定method属性，因为它默认采用的就是POST处理方式：修改<font style="color:#000000;background-color:#ffffff;">RequestMappingTestController代码如下</font>
+对于以上的程序来说，SpringMVC提供了另一个注解，使用这个注解更加的方便，它就是：PostMapping，使用该注解时，不需要指定method属性，因为它默认采用的就是POST处理方式：修改RequestMappingTestController代码如下
 
 ```java
 //@RequestMapping(value="/login", method = RequestMethod.POST)
@@ -1037,39 +1037,39 @@ public String testMethod(){
 
 在SpringMVC中不仅提供了 **<font style="color:#DF2A3F;">PostMaping</font>**注解，像这样的注解还有几个，包括：
 
-- **<font style="color:#DF2A3F;background-color:#ffffff;">GetMapping</font>**<font style="color:#000000;background-color:#ffffff;">：要求前端必须发送get请求</font>
-- **<font style="color:#DF2A3F;background-color:#ffffff;">PutMapping</font>**<font style="color:#000000;background-color:#ffffff;">：要求前端必须发送put请求</font>
-- **<font style="color:#DF2A3F;background-color:#ffffff;">DeleteMapping</font>**<font style="color:#000000;background-color:#ffffff;">：要求前端必须发送delete请求</font>
-- <font style="color:#000000;background-color:#ffffff;">......</font>
+- **<font style="color:#DF2A3F;background-color:#ffffff;">GetMapping</font>**：要求前端必须发送get请求
+- **<font style="color:#DF2A3F;background-color:#ffffff;">PutMapping</font>**：要求前端必须发送put请求
+- **<font style="color:#DF2A3F;background-color:#ffffff;">DeleteMapping</font>**：要求前端必须发送delete请求
+- ......
 
-### <font style="color:#000000;background-color:#ffffff;">web的请求方式</font>
+### web的请求方式
 
-<font style="color:#000000;background-color:#ffffff;">前端向服务器发送请求的方式包括哪些？共9种，前5种常用，后面作为了解：</font>
+前端向服务器发送请求的方式包括哪些？共9种，前5种常用，后面作为了解：
 
 - **<font style="color:#DF2A3F;">GET：获取资源，只允许读取数据，不影响数据的状态和功能。使用 URL 中传递参数或者在 HTTP 请求的头部使用参数，服务器返回请求的资源。</font>**
 - **<font style="color:#DF2A3F;">POST：向服务器提交资源，可能还会改变数据的状态和功能。通过表单等方式提交请求体，服务器接收请求体后，进行数据处理。</font>**
 - **<font style="color:#DF2A3F;">PUT：更新资源，用于更新指定的资源上所有可编辑内容。通过请求体发送需要被更新的全部内容，服务器接收数据后，将被更新的资源进行替换或修改。</font>**
 - **<font style="color:#DF2A3F;">DELETE：删除资源，用于删除指定的资源。将要被删除的资源标识符放在 URL 中或请求体中。</font>**
 - **<font style="color:#DF2A3F;background-color:#ffffff;">HEAD：请求服务器返回资源的头部，与 GET 命令类似，但是所有返回的信息都是头部信息，不会包含数据体。主要用于资源检测和缓存控制。</font>**
-- <font style="color:#000000;background-color:#ffffff;">PATCH：部分更改请求。当被请求的资源是可被更改的资源时，请求服务器对该资源进行部分更新，即每次更新一部分。</font>
-- <font style="color:#000000;background-color:#ffffff;">OPTIONS：请求获得服务器支持的请求方法类型，以及支持的请求头标志。“OPTIONS \*”则返回支持全部方法类型的服务器标志。</font>
-- <font style="color:#000000;background-color:#ffffff;">TRACE：服务器响应输出客户端的 HTTP 请求，主要用于调试和测试。</font>
-- <font style="color:#000000;background-color:#ffffff;">CONNECT：建立网络连接，通常用于加密 SSL/TLS 连接。</font>
+- PATCH：部分更改请求。当被请求的资源是可被更改的资源时，请求服务器对该资源进行部分更新，即每次更新一部分。
+- OPTIONS：请求获得服务器支持的请求方法类型，以及支持的请求头标志。“OPTIONS \*”则返回支持全部方法类型的服务器标志。
+- TRACE：服务器响应输出客户端的 HTTP 请求，主要用于调试和测试。
+- CONNECT：建立网络连接，通常用于加密 SSL/TLS 连接。
 
-<font style="color:#000000;background-color:#ffffff;"></font>
 
-<font style="color:#000000;background-color:#ffffff;">注意：</font>
 
-1. <font style="color:#000000;background-color:#ffffff;">使用超链接以及原生的form表单只能提交get和post请求，put、delete、head请求可以通过 ajax请求的方式来实现。</font>
-2. <font style="color:#000000;background-color:#ffffff;">使用超链接发送的是get请求</font>
-3. <font style="color:#000000;background-color:#ffffff;">使用form表单，如果没有设置method，发送get请求</font>
-4. <font style="color:#000000;background-color:#ffffff;">使用form表单，设置method="get"，发送get请求</font>
-5. <font style="color:#000000;background-color:#ffffff;">使用form表单，设置method="post"，发送post请求</font>
+注意：
+
+1. 使用超链接以及原生的form表单只能提交get和post请求，put、delete、head请求可以通过 ajax请求的方式来实现。
+2. 使用超链接发送的是get请求
+3. 使用form表单，如果没有设置method，发送get请求
+4. 使用form表单，设置method="get"，发送get请求
+5. 使用form表单，设置method="post"，发送post请求
 6. **<font style="color:#DF2A3F;background-color:#ffffff;">使用form表单，设置method="put/delete/head"，发送get请求。（针对这种情况，可以测试一下）</font>**
 
-<font style="color:#000000;background-color:#ffffff;"></font>
 
-<font style="color:#000000;background-color:#ffffff;">将index.html中登录表单的提交方式method设置为put：</font>
+
+将index.html中登录表单的提交方式method设置为put：
 
 ```html
 <!--测试RequestMapping的method属性-->
@@ -1080,7 +1080,7 @@ public String testMethod(){
 </form>
 ```
 
-修改<font style="color:#000000;background-color:#ffffff;">RequestMappingTestController类的代码：</font>
+修改RequestMappingTestController类的代码：
 
 ```java
 @RequestMapping(value="/login", method = RequestMethod.PUT)
@@ -1096,7 +1096,7 @@ public String testMethod(){
 
 通过测试得知，即使form中method设置为put方式，但仍然采用get方式发送请求。
 
-<font style="color:#000000;background-color:#ffffff;">再次修改RequestMappingTestController：</font>
+再次修改RequestMappingTestController：
 
 ```java
 @RequestMapping(value="/login", method = RequestMethod.GET)
@@ -1141,7 +1141,7 @@ params属性用来设置通过请求参数来映射请求。
 
 ### 测试params属性
 
-在 <font style="color:#000000;background-color:#ffffff;">RequestMappingTestController 类中添加如下方法：</font>
+在 RequestMappingTestController 类中添加如下方法：
 
 ```java
 @RequestMapping(value="/testParams", params = {"username", "password"})
@@ -1233,7 +1233,7 @@ headers和params原理相同，用法也相同。
 ### 测试headers属性
 
 
-在 <font style="color:#000000;background-color:#ffffff;">RequestMappingTestController 类中添加以下方法：</font>
+在 RequestMappingTestController 类中添加以下方法：
 
 ```java
 @RequestMapping(value="/testHeaders", headers = {"Referer=http://localhost:8080/springmvc/"})
@@ -1579,7 +1579,7 @@ public String register(String username, String password, String sex, String[] ho
 
 <img src="/images/springmvc/1710428682813-4c2440c7-0500-4d02-a66a-7a3852ebd981.png" width="465" height="110" title="" crop="0,0,1,1" id="u4de014af" class="ne-image" style="font-size: 16px">
 
-**<font style="color:rgb(15, 17, 21);">不加 </font>**`**<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">@RequestParam</font>**`**<font style="color:rgb(15, 17, 21);"> 注解的参数，默认不是必须的，匹配不到就赋 </font>**`**<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">null</font>**`**<font style="color:rgb(15, 17, 21);">，不会报 400。</font>**
+**不加 **`**@RequestParam**`** 注解的参数，默认不是必须的，匹配不到就赋 **`**null**`**，不会报 400。**
 
 另外，还有一点，对于提交的hobby数据，也可以采用String来接收，不一定使用数组方式：
 
@@ -1754,7 +1754,7 @@ public class User {
 
 **<font style="color:#DF2A3F;">通过测试可以看到：username属性没有赋上值。可见请求参数是否可以赋值到JavaBean对应的属性上，不是取决于属性名，而是setter方法名</font>**。
 
-## <font style="color:#000000;background-color:#ffffff;">RequestHeader注解</font>
+## RequestHeader注解
 
 
 **知识点列表：**
@@ -1780,7 +1780,7 @@ public String register(User user,
 
 <img src="/images/springmvc/1710472685320-fa79ddc4-04e0-4f8e-b97e-56f3f28ee60f.png" width="1131" height="100" title="" crop="0,0,1,1" id="u968684d7" class="ne-image" style="font-size: 16px">
 
-## <font style="color:#000000;background-color:#ffffff;">CookieValue注解</font>
+## CookieValue注解
 
 
 **知识点列表：**
@@ -2557,19 +2557,19 @@ Spring MVC支持的常见视图包括：
 实现视图的核心类与接口包括：
 
 1. DispatcherServlet类（前端控制器）：
-   1. 职责：<font style="color:rgb(15, 17, 21);">Spring MVC 的中央调度器，协调所有组件完成请求处理流程</font>。
-   2. 核心方法：<font style="color:#080808;background-color:#ffffff;">doDispatch</font>
+   1. 职责：Spring MVC 的中央调度器，协调所有组件完成请求处理流程。
+   2. 核心方法：doDispatch
 
 <img src="/images/springmvc/1710824946253-84de4b12-1985-4976-ae39-dd62e77b43b8.png" width="893" height="293" title="" crop="0,0,1,1" id="ue3be2feb" class="ne-image" style="font-size: 16px">
 
 2. ViewResolver接口（视图解析器）：
-   1. 职责：<font style="color:rgb(15, 17, 21);">将</font>**<font style="color:rgb(15, 17, 21);">逻辑视图名</font>**<font style="color:rgb(15, 17, 21);">解析为具体的 </font>**<font style="color:rgb(15, 17, 21);">View</font>**<font style="color:rgb(15, 17, 21);"> 对象</font>。
+   1. 职责：将**逻辑视图名**解析为具体的 **View** 对象。
    2. 核心方法：resolveViewName
 
 <img src="/images/springmvc/1710824983130-13d175e9-be25-4e76-bccf-d50f63cee853.png" width="774" height="164" title="" crop="0,0,1,1" id="u9237c0b9" class="ne-image" style="font-size: 16px">
 
 3. View接口（视图）:
-   1. 职责：<font style="color:rgb(15, 17, 21);">将模型数据渲染为具体的视图格式（HTML、JSON等），并输出到客户端</font>
+   1. 职责：将模型数据渲染为具体的视图格式（HTML、JSON等），并输出到客户端
    2. 核心方法：render
 
 <img src="/images/springmvc/1710825045618-8ca7d10a-9f8f-4210-a871-8b7d34885311.png" width="802" height="429" title="" crop="0,0,1,1" id="uc64e1281" class="ne-image" style="font-size: 16px">
@@ -3021,10 +3021,10 @@ public String a(){
 
 上述配置将会匹配上访问应用程序的根路径，如：http://localhost:8080/。当用户在浏览器中访问该根路径时，就会直接渲染名为 `index` 的视图。
 
-## <font style="color:#080808;background-color:#ffffff;">`<mvc:annotation-driven/>`</font>
+## `<mvc:annotation-driven/>`
 
 
-在SpringMVC中，如果在springmvc.xml文件中配置了 `<font style="color:#080808;background-color:#ffffff;">`<mvc:view-controller>`</font>`<font style="color:#080808;background-color:#ffffff;">，就需要同时在springmvc.xml文件中添加如下配置：</font>
+在SpringMVC中，如果在springmvc.xml文件中配置了 ``<mvc:view-controller>``，就需要同时在springmvc.xml文件中添加如下配置：
 
 ```xml
 <mvc:annotation-driven/>
@@ -3306,7 +3306,7 @@ public String update(@RequestParam("username") String username){
 }
 ```
 
-## <font style="color:#080808;background-color:#ffffff;">HiddenHttpMethodFilter</font>
+## HiddenHttpMethodFilter
 
 HiddenHttpMethodFilter是Spring MVC框架提供的，专门用于RESTful编程风格。
 
@@ -3326,7 +3326,7 @@ HiddenHttpMethodFilter是Spring MVC框架提供的，专门用于RESTful编程�
 
 **<font style="color:#DF2A3F;">重点注意事项：CharacterEncodingFilter和</font>\*\***<font style="color:#DF2A3F;background-color:#ffffff;">HiddenHttpMethodFilter的顺序</font>\*\*
 
-细心的同学应该注意到了，在<font style="color:#080808;background-color:#ffffff;">HiddenHttpMethodFilter源码中有这样一行代码：</font>
+细心的同学应该注意到了，在HiddenHttpMethodFilter源码中有这样一行代码：
 
 <img src="/images/springmvc/1710984264334-7df83331-ddbb-4ead-a58c-cb4dc6c19ef6.png" width="614" height="46" title="" crop="0,0,1,1" id="ue805f02f" class="ne-image" style="font-size: 16px">
 
@@ -4275,11 +4275,11 @@ public void deleteById(Long id){
 ## 什么是 HTTP 消息转换器
 
 1. **HTTP 消息**指的是**请求协议的内容**和**响应协议的内容**。
-2. HTTP 消息转换器**<font style="color:rgb(15, 17, 21);">将HTTP请求和响应中的原始数据（如JSON/XML/String）与Java对象之间进行智能双向转换</font>**<font style="color:rgb(15, 17, 21);">，让开发者能够直接处理业务对象，不需要手动解析和组装数据格式。</font>
-3. <font style="color:rgb(15, 17, 21);">比如，前端提交一个 json 字符串，后端通过消息转换器直接将 json 字符串转换成 java 对象</font>
-4. <font style="color:rgb(15, 17, 21);">或者后端生成了 java 对象，消息转换器也可以自动将 java 对象转换成 json 格式的字符串响应给前端。</font>
+2. HTTP 消息转换器**将HTTP请求和响应中的原始数据（如JSON/XML/String）与Java对象之间进行智能双向转换**，让开发者能够直接处理业务对象，不需要手动解析和组装数据格式。
+3. 比如，前端提交一个 json 字符串，后端通过消息转换器直接将 json 字符串转换成 java 对象
+4. 或者后端生成了 java 对象，消息转换器也可以自动将 java 对象转换成 json 格式的字符串响应给前端。
 
-## <font style="color:rgb(15, 17, 21);">HTTP 消息转换器需要我们写吗</font>
+## HTTP 消息转换器需要我们写吗
 
 不需要，SpringMVC 框架已经内置了很多消息转换器，可以满足日常开发，除非极特殊情况，内置的消息转换器无法完成时，我们可以自己定制。
 
@@ -4317,17 +4317,17 @@ public void deleteById(Long id){
    1. WebDataBinder 机制。（`@RequestParam`）
    2. 消息转换器机制。（使用 `@RequestBody`启用该机制）
 
-| **<font style="color:rgb(15, 17, 21);">请求头 Content-Type</font>**                                        | **<font style="color:rgb(15, 17, 21);">后端参数</font>**                                                                                                                                                                                                 | **<font style="color:rgb(15, 17, 21);">使用的转换器</font>**                                                                                                                                                                                                                                                                                  |
+| **请求头 Content-Type**                                        | **后端参数**                                                                                                                                                                                                 | **使用的转换器**                                                                                                                                                                                                                                                                                  |
 | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">application/json</font>`         | `<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">@RequestBody User user</font>`                                                                                                                                                 | `<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">MappingJackson2HttpMessageConverter</font>`                                                                                                                                                                                                                         |
-| `<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">text/plain</font>`               | `<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">@RequestBody String text</font>`                                                                                                                                               | `<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">StringHttpMessageConverter</font>`                                                                                                                                                                                                                                  |
-| `<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">application/xml</font>`          | `<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">@RequestBody User user</font>`                                                                                                                                                 | `<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">Jaxb2RootElementHttpMessageConverter</font>`                                                                                                                                                                                                                        |
-| `<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">application/octet-stream</font>` | `<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">@RequestBody byte[] data</font>`                                                                                                                                               | `<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">ByteArrayHttpMessageConverter</font>`                                                                                                                                                                                                                               |
+| `application/json`         | `@RequestBody User user`                                                                                                                                                 | `MappingJackson2HttpMessageConverter`                                                                                                                                                                                                                         |
+| `text/plain`               | `@RequestBody String text`                                                                                                                                               | `StringHttpMessageConverter`                                                                                                                                                                                                                                  |
+| `application/xml`          | `@RequestBody User user`                                                                                                                                                 | `Jaxb2RootElementHttpMessageConverter`                                                                                                                                                                                                                        |
+| `application/octet-stream` | `@RequestBody byte[] data`                                                                                                                                               | `ByteArrayHttpMessageConverter`                                                                                                                                                                                                                               |
 | `<font style="color:#601BDE;">application/x-www-form-urlencoded</font>`                                    | `<font style="color:#601BDE;background-color:rgb(235, 238, 242);">User user</font>`<font style="color:#601BDE;">（无 </font>`<font style="color:#601BDE;background-color:rgb(235, 238, 242);">@RequestBody</font>`<font style="color:#601BDE;">）</font> | **<font style="color:#601BDE;">不是</font>**<font style="color:#601BDE;"> </font>`<font style="color:#601BDE;">HttpMessageConverter</font>`<br/><font style="color:#601BDE;">而是 </font>`<font style="color:#601BDE;background-color:rgb(235, 238, 242);">ServletRequestDataBinder</font>`<font style="color:#601BDE;">（数据绑定器）</font> |
 
-## <font style="color:rgb(15, 17, 21);">@ResponseBody 的使用</font>
+## @ResponseBody 的使用
 
-### <font style="color:rgb(15, 17, 21);">@ResponseBody 可以出现的位置</font>
+### @ResponseBody 可以出现的位置
 
 <img src="/images/springmvc/1764666381864-bafe3e4c-545c-4216-acac-416ddb313800.png" width="435.2" height="152" title="" crop="0,0,1,1" id="u61904f2e" class="ne-image" style="font-size: 16px">
 
@@ -4989,11 +4989,11 @@ public class ExceptionController {
 
 ### 实际开发中的全局异常处理器
 
-全局异常处理器的作用：**<font style="color:rgb(15, 17, 21);">统一处理应用中的异常，将异常信息转换为用户友好的响应，避免异常直接暴露给用户。</font>**
+全局异常处理器的作用：**统一处理应用中的异常，将异常信息转换为用户友好的响应，避免异常直接暴露给用户。**
 
-**<font style="color:rgb(15, 17, 21);">全局体现在：它能处理整个Spring MVC应用中所有控制器（Controller）抛出的异常，无需在每个控制器中单独编写异常处理代码。</font>**
+**全局体现在：它能处理整个Spring MVC应用中所有控制器（Controller）抛出的异常，无需在每个控制器中单独编写异常处理代码。**
 
-**<font style="color:rgb(15, 17, 21);"></font>**
+****
 
 **第一步：自定义业务异常：**
 
@@ -5200,7 +5200,7 @@ Spring MVC的拦截器作用是在请求到达控制器之前或之后进行拦�
 
 **面试题：过滤器和拦截器有什么区别？**
 
-**<font style="color:rgb(15, 17, 21);">过滤器是Servlet规范里的，工作在Tomcat这一层，所有请求不管是静态资源还是动态接口都得先过它这关，像是整个小区的门卫。拦截器是Spring MVC框架里的，只针对Controller层起作用，像是具体楼栋的保安。过滤器先执行，可以做全局的编码处理、安全过滤；拦截器后执行，能获取Spring容器中的Bean，更适合做权限校验、日志记录这类业务逻辑。</font>**
+**过滤器是Servlet规范里的，工作在Tomcat这一层，所有请求不管是静态资源还是动态接口都得先过它这关，像是整个小区的门卫。拦截器是Spring MVC框架里的，只针对Controller层起作用，像是具体楼栋的保安。过滤器先执行，可以做全局的编码处理、安全过滤；拦截器后执行，能获取Spring容器中的Bean，更适合做权限校验、日志记录这类业务逻辑。**
 
 ## 拦截器的创建与基本配置
 
@@ -5434,54 +5434,54 @@ public class HandlerExecutionChain {
 
 ## SpringMVC 九大核心角色
 
-**<font style="color:rgb(15, 17, 21);">前端控制器（DispatcherServlet）</font>**
+**前端控制器（DispatcherServlet）**
 
-- **<font style="color:rgb(15, 17, 21);">角色</font>**<font style="color:rgb(15, 17, 21);">：中央调度器、总指挥</font>
-- **<font style="color:rgb(15, 17, 21);">职责</font>**<font style="color:rgb(15, 17, 21);">：接收所有请求，统一分发和协调</font>
+- **角色**：中央调度器、总指挥
+- **职责**：接收所有请求，统一分发和协调
 
-**<font style="color:rgb(15, 17, 21);">处理器映射器（HandlerMapping）</font>**
+**处理器映射器（HandlerMapping）**
 
-- **<font style="color:rgb(15, 17, 21);">角色</font>**<font style="color:rgb(15, 17, 21);">：路由导航员</font>
-- **<font style="color:rgb(15, 17, 21);">职责</font>**<font style="color:rgb(15, 17, 21);">：</font>**<font style="color:rgb(15, 17, 21);">根据请求URL，找到对应的处理器（Controller方法），并将其封装成 HandlerExecutionChain（处理器执行链）返回。</font>**
+- **角色**：路由导航员
+- **职责**：**根据请求URL，找到对应的处理器（Controller方法），并将其封装成 HandlerExecutionChain（处理器执行链）返回。**
 
-**<font style="color:rgb(15, 17, 21);">处理器执行链（HandlerExecutionChain）</font>**
+**处理器执行链（HandlerExecutionChain）**
 
-- **<font style="color:rgb(15, 17, 21);">角色</font>**<font style="color:rgb(15, 17, 21);">：执行任务包</font>
-- **<font style="color:rgb(15, 17, 21);">职责</font>**<font style="color:rgb(15, 17, 21);">：封装</font>**<font style="color:rgb(15, 17, 21);">处理器方法</font>**<font style="color:rgb(15, 17, 21);"> </font><font style="color:rgb(15, 17, 21);">+</font><font style="color:rgb(15, 17, 21);"> </font>**<font style="color:rgb(15, 17, 21);">拦截器集合</font>**<font style="color:rgb(15, 17, 21);">，形成完整的执行单元</font>
+- **角色**：执行任务包
+- **职责**：封装**处理器方法** + **拦截器集合**，形成完整的执行单元
 
-**<font style="color:rgb(15, 17, 21);">处理器（Handler）</font>**
+**处理器（Handler）**
 
-- **<font style="color:rgb(15, 17, 21);">角色</font>**<font style="color:rgb(15, 17, 21);">：业务执行者（通常是Controller）</font>
-- **<font style="color:rgb(15, 17, 21);">职责</font>**<font style="color:rgb(15, 17, 21);">：执行业务逻辑，处理具体请求</font>
+- **角色**：业务执行者（通常是Controller）
+- **职责**：执行业务逻辑，处理具体请求
 
-**<font style="color:rgb(15, 17, 21);">处理器适配器（HandlerAdapter）</font>**
+**处理器适配器（HandlerAdapter）**
 
-- **<font style="color:rgb(15, 17, 21);">角色</font>**<font style="color:rgb(15, 17, 21);">：万能转换器</font>
-- **<font style="color:rgb(15, 17, 21);">职责</font>**<font style="color:rgb(15, 17, 21);">：适配不同 Controller，让DispatcherServlet能用统一方式调用它们</font>
-- **<font style="color:rgb(15, 17, 21);">SpringMVC 提供了多种实现 Controller 的方式，默认三种方式：</font>**
-  - <font style="color:rgb(15, 17, 21);">@Controller + @RequestMapping 注解的方式</font>**<font style="color:rgb(15, 17, 21);">【对应的处理器适配器：RequestMappingHandlerAdapter】</font>**
-  - <font style="color:rgb(15, 17, 21);">实现 HttpRequestHandler 接口加 XML 配置的方式</font>**<font style="color:rgb(15, 17, 21);">【对应的处理器适配器：HttpRequestHandlerAdapter】</font>**
-  - <font style="color:rgb(15, 17, 21);">实现了 Controller 接口加 XML 配置的方式</font>**<font style="color:rgb(15, 17, 21);">【对应的处理器适配器：SimpleControllerHandlerAdapter】</font>**
+- **角色**：万能转换器
+- **职责**：适配不同 Controller，让DispatcherServlet能用统一方式调用它们
+- **SpringMVC 提供了多种实现 Controller 的方式，默认三种方式：**
+  - @Controller + @RequestMapping 注解的方式**【对应的处理器适配器：RequestMappingHandlerAdapter】**
+  - 实现 HttpRequestHandler 接口加 XML 配置的方式**【对应的处理器适配器：HttpRequestHandlerAdapter】**
+  - 实现了 Controller 接口加 XML 配置的方式**【对应的处理器适配器：SimpleControllerHandlerAdapter】**
 
-**<font style="color:rgb(15, 17, 21);">拦截器（Interceptor）</font>**
+**拦截器（Interceptor）**
 
-- **<font style="color:rgb(15, 17, 21);">角色</font>**<font style="color:rgb(15, 17, 21);">：AOP切面卫士</font>
-- **<font style="color:rgb(15, 17, 21);">职责</font>**<font style="color:rgb(15, 17, 21);">：在处理器前后插入通用逻辑（权限、日志等）</font>
+- **角色**：AOP切面卫士
+- **职责**：在处理器前后插入通用逻辑（权限、日志等）
 
-**<font style="color:rgb(15, 17, 21);">ModelAndView</font>**
+**ModelAndView**
 
-- **<font style="color:rgb(15, 17, 21);">角色</font>**<font style="color:rgb(15, 17, 21);">：数据视图封装器</font>
-- **<font style="color:rgb(15, 17, 21);">职责</font>**<font style="color:rgb(15, 17, 21);">：携带业务数据（Model）+ 视图信息（View）</font>
+- **角色**：数据视图封装器
+- **职责**：携带业务数据（Model）+ 视图信息（View）
 
-**<font style="color:rgb(15, 17, 21);">视图解析器（ViewResolver）</font>**
+**视图解析器（ViewResolver）**
 
-- **<font style="color:rgb(15, 17, 21);">角色</font>**<font style="color:rgb(15, 17, 21);">：视图定位器</font>
-- **<font style="color:rgb(15, 17, 21);">职责</font>**<font style="color:rgb(15, 17, 21);">：将逻辑视图名（如"home"）解析为具体视图对象（如home.jsp）</font>
+- **角色**：视图定位器
+- **职责**：将逻辑视图名（如"home"）解析为具体视图对象（如home.jsp）
 
-**<font style="color:rgb(15, 17, 21);">视图（View）</font>**
+**视图（View）**
 
-- **<font style="color:rgb(15, 17, 21);">角色</font>**<font style="color:rgb(15, 17, 21);">：页面渲染器</font>
-- **<font style="color:rgb(15, 17, 21);">职责</font>**<font style="color:rgb(15, 17, 21);">：最终渲染HTML/JSON等响应内容</font>
+- **角色**：页面渲染器
+- **职责**：最终渲染HTML/JSON等响应内容
 
 ## 从源码角度看执行流程
 
@@ -5575,19 +5575,19 @@ public interface View {
 
 **SpringMVC 执行流程文字性的描述：**
 
-1. <font style="color:rgb(15, 17, 21);">用户发送请求到</font>**<font style="color:rgb(15, 17, 21);">前端控制器（DispatcherServlet）</font>**
-2. <font style="color:rgb(15, 17, 21);">控制器调用</font><font style="color:rgb(15, 17, 21);"> </font>**<font style="color:rgb(15, 17, 21);">doDispatch()</font>**<font style="color:rgb(15, 17, 21);"> </font><font style="color:rgb(15, 17, 21);">方法进行统一分发</font>
-3. <font style="color:rgb(15, 17, 21);">通过</font>**<font style="color:rgb(15, 17, 21);">处理器映射器（HandlerMapping）</font>**<font style="color:rgb(15, 17, 21);"> </font><font style="color:rgb(15, 17, 21);">查找对应的</font>**<font style="color:rgb(15, 17, 21);">处理器执行链（HandlerExecutionChain）</font>**
-4. <font style="color:rgb(15, 17, 21);">执行链包含：</font>**<font style="color:rgb(15, 17, 21);">处理器方法（HandlerMethod）</font>**<font style="color:rgb(15, 17, 21);"> </font><font style="color:rgb(15, 17, 21);">+</font><font style="color:rgb(15, 17, 21);"> </font>**<font style="color:rgb(15, 17, 21);">拦截器列表（Interceptors）</font>**
-5. <font style="color:rgb(15, 17, 21);">根据</font>**<font style="color:rgb(15, 17, 21);">处理器类型</font>**<font style="color:rgb(15, 17, 21);">获取对应的</font>**<font style="color:rgb(15, 17, 21);">处理器适配器（HandlerAdapter）</font>**
-6. **<font style="color:rgb(15, 17, 21);">顺序执行</font>**<font style="color:rgb(15, 17, 21);">所有拦截器的</font><font style="color:rgb(15, 17, 21);"> </font>**<font style="color:rgb(15, 17, 21);">preHandle()</font>**<font style="color:rgb(15, 17, 21);"> </font><font style="color:rgb(15, 17, 21);">方法</font>
-7. <font style="color:rgb(15, 17, 21);">适配器调用处理器的目标方法执行业务逻辑</font>
-8. <font style="color:rgb(15, 17, 21);">处理器返回</font>**<font style="color:rgb(15, 17, 21);">逻辑视图名</font>**<font style="color:rgb(15, 17, 21);">给适配器</font>
-9. <font style="color:rgb(15, 17, 21);">适配器封装成</font><font style="color:rgb(15, 17, 21);"> </font>**<font style="color:rgb(15, 17, 21);">ModelAndView</font>**<font style="color:rgb(15, 17, 21);"> </font><font style="color:rgb(15, 17, 21);">返回给前端控制器</font>
-10. **<font style="color:rgb(15, 17, 21);">逆序执行</font>**<font style="color:rgb(15, 17, 21);">拦截器的</font><font style="color:rgb(15, 17, 21);"> </font>**<font style="color:rgb(15, 17, 21);">postHandle()</font>**<font style="color:rgb(15, 17, 21);"> </font><font style="color:rgb(15, 17, 21);">方法</font>
-11. <font style="color:rgb(15, 17, 21);">前端控制器调用</font>**<font style="color:rgb(15, 17, 21);">视图解析器（ViewResolver）</font>**<font style="color:rgb(15, 17, 21);"> 解析视图（View）</font>
-12. <font style="color:rgb(15, 17, 21);">视图(View)进行渲染并返回响应</font>
-13. **<font style="color:rgb(15, 17, 21);">逆序执行</font>**<font style="color:rgb(15, 17, 21);">拦截器的 </font>**<font style="color:rgb(15, 17, 21);">afterCompletion()</font>**<font style="color:rgb(15, 17, 21);"> 方法（无论成功失败都会执行）</font>
+1. 用户发送请求到**前端控制器（DispatcherServlet）**
+2. 控制器调用 **doDispatch()** 方法进行统一分发
+3. 通过**处理器映射器（HandlerMapping）** 查找对应的**处理器执行链（HandlerExecutionChain）**
+4. 执行链包含：**处理器方法（HandlerMethod）** + **拦截器列表（Interceptors）**
+5. 根据**处理器类型**获取对应的**处理器适配器（HandlerAdapter）**
+6. **顺序执行**所有拦截器的 **preHandle()** 方法
+7. 适配器调用处理器的目标方法执行业务逻辑
+8. 处理器返回**逻辑视图名**给适配器
+9. 适配器封装成 **ModelAndView** 返回给前端控制器
+10. **逆序执行**拦截器的 **postHandle()** 方法
+11. 前端控制器调用**视图解析器（ViewResolver）** 解析视图（View）
+12. 视图(View)进行渲染并返回响应
+13. **逆序执行**拦截器的 **afterCompletion()** 方法（无论成功失败都会执行）
 
 ## 处理器映射器和处理器适配器的创建时机
 
@@ -5618,47 +5618,47 @@ public interface View {
 
 ## 常见面试题
 
-**<font style="color:rgb(15, 17, 21);">Q：处理器映射器和适配器什么时候创建？</font>**
+**Q：处理器映射器和适配器什么时候创建？**
 
-<font style="color:rgb(15, 17, 21);">处理器映射器和适配器在 Spring 容器启动、DispatcherServlet 初始化阶段创建。具体是在 </font>`<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">initStrategies()</font>`<font style="color:rgb(15, 17, 21);"> 方法中，通过 </font>`<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">initHandlerMappings()</font>`<font style="color:rgb(15, 17, 21);"> 和 </font>`<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">initHandlerAdapters()</font>`<font style="color:rgb(15, 17, 21);"> 方法从 Spring 容器中获取所有对应类型的 Bean（或使用默认策略），按优先级排序后缓存在 DispatcherServlet 的成员变量中。这样请求到来时能直接复用，无需每次重新创建。</font>
+处理器映射器和适配器在 Spring 容器启动、DispatcherServlet 初始化阶段创建。具体是在 `initStrategies()` 方法中，通过 `initHandlerMappings()` 和 `initHandlerAdapters()` 方法从 Spring 容器中获取所有对应类型的 Bean（或使用默认策略），按优先级排序后缓存在 DispatcherServlet 的成员变量中。这样请求到来时能直接复用，无需每次重新创建。
 
-<font style="color:rgb(15, 17, 21);"></font>
 
-**<font style="color:rgb(15, 17, 21);">Q：请你描述一下 SpringMVC 的执行流程？</font>**
 
-1. <font style="color:rgb(15, 17, 21);">用户发送请求到</font>**<font style="color:rgb(15, 17, 21);">前端控制器（DispatcherServlet）</font>**
-2. <font style="color:rgb(15, 17, 21);">控制器调用</font><font style="color:rgb(15, 17, 21);"> </font>**<font style="color:rgb(15, 17, 21);">doDispatch()</font>**<font style="color:rgb(15, 17, 21);"> </font><font style="color:rgb(15, 17, 21);">方法进行统一分发</font>
-3. <font style="color:rgb(15, 17, 21);">通过</font>**<font style="color:rgb(15, 17, 21);">处理器映射器（HandlerMapping）</font>**<font style="color:rgb(15, 17, 21);"> </font><font style="color:rgb(15, 17, 21);">查找对应的</font>**<font style="color:rgb(15, 17, 21);">处理器执行链（HandlerExecutionChain）</font>**
-4. <font style="color:rgb(15, 17, 21);">执行链包含：</font>**<font style="color:rgb(15, 17, 21);">处理器方法（HandlerMethod）</font>**<font style="color:rgb(15, 17, 21);"> </font><font style="color:rgb(15, 17, 21);">+</font><font style="color:rgb(15, 17, 21);"> </font>**<font style="color:rgb(15, 17, 21);">拦截器列表（Interceptors）</font>**
-5. <font style="color:rgb(15, 17, 21);">根据处理器类型获取对应的</font>**<font style="color:rgb(15, 17, 21);">处理器适配器（HandlerAdapter）</font>**
-6. **<font style="color:rgb(15, 17, 21);">顺序执行</font>**<font style="color:rgb(15, 17, 21);">所有拦截器的</font><font style="color:rgb(15, 17, 21);"> </font>**<font style="color:rgb(15, 17, 21);">preHandle()</font>**<font style="color:rgb(15, 17, 21);"> </font><font style="color:rgb(15, 17, 21);">方法</font>
-7. <font style="color:rgb(15, 17, 21);">适配器调用处理器的目标方法执行业务逻辑</font>
-8. <font style="color:rgb(15, 17, 21);">处理器返回</font>**<font style="color:rgb(15, 17, 21);">逻辑视图名</font>**<font style="color:rgb(15, 17, 21);">给适配器</font>
-9. <font style="color:rgb(15, 17, 21);">适配器封装成</font><font style="color:rgb(15, 17, 21);"> </font>**<font style="color:rgb(15, 17, 21);">ModelAndView</font>**<font style="color:rgb(15, 17, 21);"> </font><font style="color:rgb(15, 17, 21);">返回给前端控制器</font>
-10. **<font style="color:rgb(15, 17, 21);">逆序执行</font>**<font style="color:rgb(15, 17, 21);">拦截器的</font><font style="color:rgb(15, 17, 21);"> </font>**<font style="color:rgb(15, 17, 21);">postHandle()</font>**<font style="color:rgb(15, 17, 21);"> </font><font style="color:rgb(15, 17, 21);">方法</font>
-11. <font style="color:rgb(15, 17, 21);">前端控制器调用</font>**<font style="color:rgb(15, 17, 21);">视图解析器（ViewResolver）</font>**<font style="color:rgb(15, 17, 21);"> </font><font style="color:rgb(15, 17, 21);">解析视图</font>
-12. <font style="color:rgb(15, 17, 21);">视图进行渲染并返回响应</font>
-13. **<font style="color:rgb(15, 17, 21);">逆序执行</font>**<font style="color:rgb(15, 17, 21);">拦截器的 </font>**<font style="color:rgb(15, 17, 21);">afterCompletion()</font>**<font style="color:rgb(15, 17, 21);"> 方法（抛异常了也会执行）</font>
+**Q：请你描述一下 SpringMVC 的执行流程？**
 
-<font style="color:rgb(15, 17, 21);"></font>
+1. 用户发送请求到**前端控制器（DispatcherServlet）**
+2. 控制器调用 **doDispatch()** 方法进行统一分发
+3. 通过**处理器映射器（HandlerMapping）** 查找对应的**处理器执行链（HandlerExecutionChain）**
+4. 执行链包含：**处理器方法（HandlerMethod）** + **拦截器列表（Interceptors）**
+5. 根据处理器类型获取对应的**处理器适配器（HandlerAdapter）**
+6. **顺序执行**所有拦截器的 **preHandle()** 方法
+7. 适配器调用处理器的目标方法执行业务逻辑
+8. 处理器返回**逻辑视图名**给适配器
+9. 适配器封装成 **ModelAndView** 返回给前端控制器
+10. **逆序执行**拦截器的 **postHandle()** 方法
+11. 前端控制器调用**视图解析器（ViewResolver）** 解析视图
+12. 视图进行渲染并返回响应
+13. **逆序执行**拦截器的 **afterCompletion()** 方法（抛异常了也会执行）
 
-**<font style="color:rgb(15, 17, 21);">Q：DispatcherServlet的作用？</font>**<font style="color:rgb(15, 17, 21);"><br/></font><font style="color:rgb(15, 17, 21);">它是Spring MVC的总指挥，负责请求分发、协调各组件工作。</font>
 
-<font style="color:rgb(15, 17, 21);"></font>
 
-**<font style="color:rgb(15, 17, 21);">Q：为什么需要HandlerAdapter？</font>**<font style="color:rgb(15, 17, 21);"><br/></font><font style="color:rgb(15, 17, 21);">因为处理器类型多样（Controller、HttpRequestHandler等），适配器模式让DispatcherServlet能用统一方式调用它们。</font>
+**Q：DispatcherServlet的作用？**<br/>它是Spring MVC的总指挥，负责请求分发、协调各组件工作。
 
-<font style="color:rgb(15, 17, 21);"></font>
 
-**<font style="color:rgb(15, 17, 21);">Q：拦截器三个方法的执行时机？</font>**<font style="color:rgb(15, 17, 21);"><br/></font><font style="color:rgb(15, 17, 21);">preHandle在处理器前，postHandle在处理器后但视图渲染前，afterCompletion在视图渲染后。</font>
 
-<font style="color:rgb(15, 17, 21);"></font>
+**Q：为什么需要HandlerAdapter？**<br/>因为处理器类型多样（Controller、HttpRequestHandler等），适配器模式让DispatcherServlet能用统一方式调用它们。
 
-**<font style="color:rgb(15, 17, 21);">Q：过滤器和拦截器在流程中的位置？</font>**<font style="color:rgb(15, 17, 21);"><br/></font><font style="color:rgb(15, 17, 21);">过滤器在最外层（Tomcat层面），然后才进入Spring MVC的DispatcherServlet → 拦截器 → 处理器。</font>
 
-<font style="color:rgb(15, 17, 21);"></font>
 
-# <font style="color:rgb(15, 17, 21);">SpringMVC 全注解开发</font>
+**Q：拦截器三个方法的执行时机？**<br/>preHandle在处理器前，postHandle在处理器后但视图渲染前，afterCompletion在视图渲染后。
+
+
+
+**Q：过滤器和拦截器在流程中的位置？**<br/>过滤器在最外层（Tomcat层面），然后才进入Spring MVC的DispatcherServlet → 拦截器 → 处理器。
+
+
+
+# SpringMVC 全注解开发
 
 
 ## web.xml文件的替代
@@ -5689,15 +5689,15 @@ SpringMVC 提供的默认实现（当然，程序员也可以自己编写WebAppl
     └── AbstractAnnotationConfigDispatcherServletInitializer
 ```
 
-**<font style="color:rgb(15, 17, 21);">第一步：</font>**<font style="color:rgb(15, 17, 21);">Web 服务器启动时，自动在整个项目中扫描 </font>`<font style="color:rgb(15, 17, 21);">ServletContainerInitializer</font>`<font style="color:rgb(15, 17, 21);">接口的实现类。</font>
+**第一步：**Web 服务器启动时，自动在整个项目中扫描 `ServletContainerInitializer`接口的实现类。
 
-<font style="color:rgb(15, 17, 21);">结果找到了 </font>`<font style="color:rgb(15, 17, 21);">SpringMVC</font>`<font style="color:rgb(15, 17, 21);">框架提供的 </font>`<font style="color:rgb(15, 17, 21);">SpringServletContainerInitializer</font>`<font style="color:rgb(15, 17, 21);">。</font>
+结果找到了 `SpringMVC`框架提供的 `SpringServletContainerInitializer`。
 
-**<font style="color:rgb(15, 17, 21);">第二步：</font>**`<font style="color:rgb(15, 17, 21);">SpringServletContainerInitializer</font>`<font style="color:rgb(15, 17, 21);">自动在整个项目中扫描 </font>`<font style="color:rgb(15, 17, 21);">WebApplicationInitializer</font>`<font style="color:rgb(15, 17, 21);">接口的实现类。</font>
+**第二步：**`SpringServletContainerInitializer`自动在整个项目中扫描 `WebApplicationInitializer`接口的实现类。
 
-<font style="color:rgb(15, 17, 21);">结果找到了 </font>`<font style="color:rgb(15, 17, 21);">SpringMVC</font>`<font style="color:rgb(15, 17, 21);">框架提供的 </font>`<font style="color:rgb(15, 17, 21);">AbstractAnnotationConfigDispatcherServletInitializer</font>`<font style="color:rgb(15, 17, 21);">。</font>
+结果找到了 `SpringMVC`框架提供的 `AbstractAnnotationConfigDispatcherServletInitializer`。
 
-**<font style="color:rgb(15, 17, 21);">第三步：</font>**`<font style="color:rgb(15, 17, 21);">AbstractAnnotationConfigDispatcherServletInitializer</font>`<font style="color:rgb(15, 17, 21);">类 </font>`<font style="color:rgb(15, 17, 21);">onStartup</font>`<font style="color:rgb(15, 17, 21);">方法执行，该方法负责创建 Root 容器、创建 DispatcherServlet、注册到 Tomcat、关联我们的配置类等一系列复杂操作。我们只需要编写子类继承它，重写几个方法告诉它"配置类在哪"和"URL 怎么映射"就行了。</font>
+**第三步：**`AbstractAnnotationConfigDispatcherServletInitializer`类 `onStartup`方法执行，该方法负责创建 Root 容器、创建 DispatcherServlet、注册到 Tomcat、关联我们的配置类等一系列复杂操作。我们只需要编写子类继承它，重写几个方法告诉它"配置类在哪"和"URL 怎么映射"就行了。
 
 ### 编写WebAppInitializer
 
@@ -5830,7 +5830,7 @@ public class SpringMvcConfig implements WebMvcConfigurer {
 
 ```
 
-<font style="color:rgb(15, 17, 21);">使用了 </font>`<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">@EnableWebMvc</font>`<font style="color:rgb(15, 17, 21);">，你的类</font>**<font style="color:rgb(15, 17, 21);">必须实现 </font>**`**<font style="color:rgb(15, 17, 21);background-color:rgb(235, 238, 242);">WebMvcConfigurer</font>**`**<font style="color:rgb(15, 17, 21);"> 接口</font>**<font style="color:rgb(15, 17, 21);">来配置静态资源处理，否则所有静态资源（CSS、JS、图片）都无法访问。</font>
+使用了 `@EnableWebMvc`，你的类**必须实现 **`**WebMvcConfigurer**`** 接口**来配置静态资源处理，否则所有静态资源（CSS、JS、图片）都无法访问。
 
 ### 视图解析器
 
