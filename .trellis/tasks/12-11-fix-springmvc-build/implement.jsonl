@@ -1,0 +1,2 @@
+{"file": ".trellis/tasks/12-11-fix-springmvc-build/design.md", "reason": "技术设计：布局修复策略、fence 状态机、font 换行修复、图片本地化流程"}
+{"file": ".trellis/tasks/12-11-fix-springmvc-build/implement.md", "reason": "执行计划：有序步骤与验证命令"}

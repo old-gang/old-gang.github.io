@@ -1,0 +1,2 @@
+{"file": ".trellis/tasks/12-11-fix-springmvc-build/prd.md", "reason": "验收标准：构建成功、编译 0 错误、图片本地化与变更范围"}
+{"file": ".trellis/tasks/12-11-fix-springmvc-build/design.md", "reason": "设计约束：允许改动范围、风险与回滚点"}
