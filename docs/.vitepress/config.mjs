@@ -49,6 +49,9 @@ export default defineConfig({
   title: "小储的博客",
   description: "日常随笔",
   lastUpdated: true,
+  // 语雀导入的教程正文里包含 http://localhost:8080/... 示例接口地址，
+  // 它们不是站内链接；只忽略 localhost 死链，保留其它真实死链检查。
+  ignoreDeadLinks: "localhostLinks",
   themeConfig: {
     // https://vitepress.dev/reference/default-theme-config
     logo: "/images/avatar.jpg",

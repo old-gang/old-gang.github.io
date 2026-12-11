@@ -85,7 +85,7 @@ npm run export:images -- --file docs/java/<Doc>.md
 
 Imported tutorial content often contains example URLs like `http://localhost:8080/app/path`. VitePress treats bare and Markdown-formatted URLs as links and reports them as dead links, failing the build even when Vue compilation is clean. These are usually pre-existing in the source, not introduced by a fix — confirm against the backup before attributing blame.
 
-To ignore them, VitePress 1.6+ supports `ignoreDeadLinks: 'localhostLinks'` in `defineConfig({...})` (matches URLs whose host is `localhost`). Weigh this against the task scope: if the config file carries uncommitted user changes or the PRD marks config edits out of scope, document the known failure instead of silently widening scope. See `.trellis/tasks/12-11-fix-springmvc-build/research/decision-dead-links.md` for a recorded decision.
+To ignore them, VitePress 1.6+ supports `ignoreDeadLinks: 'localhostLinks'` in `defineConfig({...})` (matches URLs whose host is `localhost`). Current project state (2026-12-11): this option is enabled in `docs/.vitepress/config.mjs` and `npx vitepress build docs` passes. Keep this narrow option rather than `ignoreDeadLinks: true` so real internal dead links still fail the build. For a content-only task whose PRD marks config edits out of scope, document the known failure instead of silently widening scope. See `.trellis/tasks/archive/2026-12/12-11-fix-springmvc-build/research/decision-dead-links.md` for the earlier "do not handle" decision.
 
 ---
 
