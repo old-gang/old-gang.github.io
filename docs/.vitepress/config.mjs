@@ -31,6 +31,7 @@ const backendSidebarItems = [
   { text: "MyBatis", link: "/java/MyBatis" },
   { text: "Spring", link: "/java/Spring" },
   { text: "SpringMVC", link: "/java/SpringMVC" },
+  { text: "SpringBoot", link: "/java/SpringBoot" },
 ];
 
 const toolboxSidebarItems = [
@@ -96,8 +97,9 @@ export default defineConfig({
 
     socialLinks: [{ icon: "github", link: "https://github.com/old-gang" }],
 
-    // 右侧标题目录默认只显示 h2 ~ h3，deep 会一直展开到 h6。
-    outline: { level: "deep" },
+    // 笔记从语雀导出，普遍把 h1 当作章节标题（一篇里有多个 h1），
+    // 所以从 h1 开始收录并一直展开到 h6，否则章节标题会从目录里消失。
+    outline: { level: [1, 6] },
 
     search: {
       provider: "local",
